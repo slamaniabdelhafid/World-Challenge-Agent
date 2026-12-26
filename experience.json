@@ -1,0 +1,4254 @@
+{
+ "What is the lowercase initial of the first name of the father of the composer of The Glass Ferry?": {
+  "steps": [
+   {
+    "tool": "composer_lookup",
+    "args": {
+     "title": "The Glass Ferry",
+     "fuzzy_search": true,
+     "return_additional_info": true
+    },
+    "failed": []
+   },
+   {
+    "tool": "biographical_info_retriever",
+    "args": {
+     "individual_name": "<the value found in step 1>",
+     "relationship_type": "father",
+     "output_format": "text",
+     "additional_data_points": [
+      "birth_date",
+      "occupation"
+     ]
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "04620eff55934d7e8150509e796944b3",
+  "server_calls_then": 2,
+  "runs_seen": 11,
+  "runs_solved": 10
+ },
+ "By how many do vowels outnumber consonants in the first name of the brother of the architect of Harbor Watch Hall in Albany, NY?": {
+  "steps": [
+   {
+    "tool": "architect_finder",
+    "args": {
+     "building_name": "Harbor Watch Hall",
+     "location": "Albany, NY",
+     "building_type": "hall",
+     "output_format": "detailed"
+    },
+    "failed": []
+   },
+   {
+    "tool": "relationship_finder",
+    "args": {
+     "individual_name": "<the value found in step 1>",
+     "relationship_type": "sibling",
+     "data_source": "public_records",
+     "name_variations": true,
+     "max_results": 10,
+     "confidence_threshold": 0.8
+    },
+    "failed": [
+     {
+      "individual_name": "<the value found in step 1>",
+      "relationship_type": "other",
+      "data_source": "vital_records",
+      "name_variations": true,
+      "max_results": 20,
+      "location_filter": "Albany, NY",
+      "confidence_threshold": 0.6
+     },
+     {
+      "individual_name": "<the value found in step 1>",
+      "relationship_type": "brother",
+      "data_source": "Albany Vital Records",
+      "name_variations": true,
+      "max_results": 10
+     },
+     {
+      "individual_name": "<the value found in step 1>",
+      "relationship_type": "other",
+      "data_source": "Albany Vital Records",
+      "name_variations": true,
+      "max_results": 10
+     },
+     {
+      "individual_name": "<the value found in step 1>",
+      "relationship_type": "parent",
+      "data_source": "Albany Vital Records",
+      "name_variations": true,
+      "max_results": 10
+     }
+    ]
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 11,
+  "runs_solved": 10
+ },
+ "What is the product of the digits of the birth year of Anton Kepler’s collaborator on Project Amber Bell?": {
+  "steps": [
+   {
+    "tool": "historical_association_finder",
+    "args": {
+     "figure_name": "Anton Kepler",
+     "event_name": "Project Amber Bell",
+     "output_format": "detailed",
+     "association_type": "collaboration"
+    },
+    "failed": []
+   },
+   {
+    "tool": "biographical_data_retriever",
+    "args": {
+     "name": "<the value found in step 1>",
+     "data_sources": [
+      "encyclopedia",
+      "biographical_db"
+     ],
+     "match_type": "exact",
+     "output_format": "full_record",
+     "include_fields": [
+      "full_name",
+      "birth_year",
+      "birth_place",
+      "achievements"
+     ]
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "04620eff55934d7e8150509e796944b3",
+  "server_calls_then": 2,
+  "runs_seen": 11,
+  "runs_solved": 10
+ },
+ "How many syllables are there in the last name of Dorian Keswick's paternal grandfather?": {
+  "steps": [
+   {
+    "tool": "genealogy_query",
+    "args": {
+     "figure_name": "Dorian Keswick",
+     "data_sources": [
+      "public records"
+     ],
+     "relationship_type": "parent",
+     "handle_missing_data": false
+    },
+    "failed": [
+     {
+      "figure_name": "Dorian Keswick",
+      "name_variations": [],
+      "data_sources": [
+       "general genealogical databases"
+      ],
+      "handle_missing_data": true,
+      "relationship_type": "father"
+     }
+    ]
+   },
+   {
+    "tool": "historical_genealogy_lookup",
+    "args": {
+     "name": "<the value found in step 1>",
+     "relationship": "father",
+     "historical_context": "",
+     "name_variations": [],
+     "geographical_location": "",
+     "data_sources": [
+      "public records"
+     ],
+     "certainty_level": "high"
+    },
+    "failed": [
+     {
+      "name": "Dorian Keswick",
+      "relationship": "father"
+     },
+     {
+      "name": "Dorian Keswick",
+      "relationship": "father",
+      "certainty_level": "high"
+     },
+     {
+      "name": "Dorian Keswick",
+      "relationship": "father",
+      "historical_context": "",
+      "name_variations": [],
+      "geographical_location": "",
+      "data_sources": [],
+      "certainty_level": "high"
+     },
+     {
+      "name": "Dorian Keswick",
+      "relationship": "grandparent",
+      "historical_context": "",
+      "name_variations": [],
+      "geographical_location": "",
+      "data_sources": [],
+      "certainty_level": "high"
+     },
+     {
+      "name": "Keswick",
+      "relationship": "father",
+      "historical_context": "",
+      "name_variations": [],
+      "geographical_location": "",
+      "data_sources": [],
+      "certainty_level": "high"
+     },
+     {
+      "name": "<the value found in step 1>",
+      "relationship": "child",
+      "historical_context": "",
+      "name_variations": [],
+      "geographical_location": "",
+      "data_sources": [
+       "general genealogical databases"
+      ],
+      "certainty_level": "high"
+     }
+    ]
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 11,
+  "runs_solved": 10
+ },
+ "How many additional letters does the last name of Una Winterbourne have compared to the first name of the father of the director of Late Innings?": {
+  "steps": [
+   {
+    "tool": "film_director_lookup",
+    "args": {
+     "film_title": "Late Innings",
+     "multiple_directors_handling": "first"
+    },
+    "failed": []
+   },
+   {
+    "tool": "family_relationship_finder",
+    "args": {
+     "individual_name": "<the value found in step 1>",
+     "relationship_type": "father"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "04620eff55934d7e8150509e796944b3",
+  "server_calls_then": 2,
+  "runs_seen": 11,
+  "runs_solved": 9
+ },
+ "How many distinct letters occur more than once in the last name of the father of Empress Mirelle's husband?": {
+  "steps": [
+   {
+    "tool": "historical_relationship_finder",
+    "args": {
+     "figure_name": "Empress Mirelle",
+     "relationship_type": "spouse",
+     "name_variants": true
+    },
+    "failed": []
+   },
+   {
+    "tool": "genealogy_search",
+    "args": {
+     "individual_name": "<the value found in step 1>",
+     "relationship_type": "father"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 11,
+  "runs_solved": 9
+ },
+ "What are the last letter of the first name and the first letter of the surname of the father of the actress who plays Linn in The Islet of Lanterns? Give the two lowercase letters together.": {
+  "steps": [
+   {
+    "tool": "movie_cast_lookup",
+    "args": {
+     "movie_title": "The Islet of Lanterns",
+     "character_name": "Linn",
+     "fuzzy_search": false,
+     "output_format": "detailed_cast"
+    },
+    "failed": []
+   },
+   {
+    "tool": "family_relationship_finder",
+    "args": {
+     "individual_name": "<the value found in step 1>",
+     "relationship_type": "father",
+     "include_extended_family": false
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 11,
+  "runs_solved": 9
+ },
+ "What is the last letter of the last name of the paternal grandfather of Evan Pell?": {
+  "steps": [
+   {
+    "tool": "family_relationship_finder",
+    "args": {
+     "individual_name": "Evan Pell",
+     "relationship_type": "father",
+     "data_source": "genealogy_db",
+     "output_format": "name",
+     "search_depth": 1
+    },
+    "failed": [
+     {
+      "individual_name": "Evan Pell",
+      "relationship_type": "grandparent",
+      "data_source": "wikipedia",
+      "output_format": "detailed",
+      "search_depth": 1
+     },
+     {
+      "individual_name": "Evan Pell",
+      "relationship_type": "parent",
+      "data_source": "wikipedia",
+      "output_format": "detailed",
+      "search_depth": 1
+     },
+     {
+      "individual_name": "Evan Pell",
+      "relationship_type": "grandparent",
+      "data_source": "wikidata",
+      "output_format": "detailed",
+      "search_depth": 2
+     },
+     {
+      "individual_name": "Evan Pell",
+      "relationship_type": "parent",
+      "data_source": "ancestry",
+      "output_format": "detailed",
+      "search_depth": 2
+     },
+     {
+      "individual_name": "Evan Pell",
+      "relationship_type": "grandparent",
+      "data_source": "public_web",
+      "output_format": "name",
+      "search_depth": 1
+     },
+     {
+      "individual_name": "Evan Pell",
+      "relationship_type": "grandparent",
+      "data_source": "genealogy_db",
+      "output_format": "detailed",
+      "search_depth": 1
+     }
+    ]
+   },
+   {
+    "tool": "sports_figure_relationships",
+    "args": {
+     "sports_figure_name": "<the value found in step 1>",
+     "relationship_type": "father",
+     "name_variants": false,
+     "fuzzy_search": false,
+     "relationship_depth": 1
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 3,
+  "runs_seen": 11,
+  "runs_solved": 8
+ },
+ "What is the closest palindrome to the draft year of Glenn Mercer’s brother, given that Glenn was a first-round pick by the Hartford Kestrels?": {
+  "steps": [
+   {
+    "tool": "sports_family_query",
+    "args": {
+     "player_name": "Glenn Mercer",
+     "team_name": "Hartford Kestrels",
+     "relationship_type": "brother",
+     "draft_round": 1
+    },
+    "failed": [
+     {
+      "player_name": "Glenn Mercer",
+      "team_name": "Hartford Kestrels",
+      "relationship_type": "brother"
+     },
+     {
+      "player_name": "Glenn Mercer",
+      "relationship_type": "brother"
+     },
+     {
+      "player_name": "Glen Mercer",
+      "relationship_type": "brother"
+     },
+     {
+      "player_name": "Glenn Mercer",
+      "team_name": "Hartford Kestrels",
+      "relationship_type": "sister"
+     },
+     {
+      "player_name": "Glen Mercer",
+      "team_name": "Hartford Kestrels",
+      "relationship_type": "brother"
+     },
+     {
+      "player_name": "Glenn Mercer",
+      "team_name": "Hartford Kestrels",
+      "relationship_type": "brother",
+      "league": "Basketball"
+     }
+    ]
+   },
+   {
+    "tool": "athlete_draft_info",
+    "args": {
+     "athlete_name": "<the value found in step 1>",
+     "sport": "NFL",
+     "output_format": "detailed"
+    },
+    "failed": [
+     {
+      "athlete_name": "<the value found in step 1>",
+      "sport": "NBA",
+      "output_format": "year"
+     },
+     {
+      "athlete_name": "<the value found in step 1>",
+      "sport": "basketball",
+      "output_format": "detailed"
+     },
+     {
+      "athlete_name": "Glenn Mercer",
+      "sport": "basketball",
+      "output_format": "detailed",
+      "year_range": [
+       1970,
+       2026
+      ]
+     },
+     {
+      "athlete_name": "<the value found in step 1>",
+      "sport": "basketball",
+      "output_format": "summary"
+     },
+     {
+      "athlete_name": "<the value found in step 1>",
+      "sport": "basketball",
+      "output_format": "full",
+      "year_range": [
+       1900,
+       2026
+      ]
+     },
+     {
+      "athlete_name": "Glenn Mercer",
+      "sport": "NBA",
+      "output_format": "full"
+     }
+    ]
+   }
+  ],
+  "other_failed": {},
+  "from_run": "10a8650467364215b7849e38979c5dda",
+  "server_calls_then": 4,
+  "runs_seen": 11,
+  "runs_solved": 5
+ },
+ "What is the sum of the digits in the launch year of the American health magazine that Clara Ashford wrote for?": {
+  "steps": [
+   {
+    "tool": "contribution_finder",
+    "args": {
+     "contributor_name": "Clara Ashford",
+     "output_format": "detailed"
+    },
+    "failed": []
+   },
+   {
+    "tool": "historical_event_finder",
+    "args": {
+     "event_name": "<the value found in step 1>",
+     "entity_type": "<the value found in step 1>",
+     "output_format": "year"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "04620eff55934d7e8150509e796944b3",
+  "server_calls_then": 2,
+  "runs_seen": 11,
+  "runs_solved": 9
+ },
+ "What is the alphabetical order of the letters in the last name of Julian Brecht's maternal grandmother?": {
+  "steps": [
+   {
+    "tool": "historical_relationship_finder",
+    "args": {
+     "figure_name": "Julian Brecht",
+     "relationship_type": "mother"
+    },
+    "failed": [
+     {
+      "figure_name": "Julian Brecht",
+      "relationship_type": "grandparent",
+      "historical_context": "contemporary",
+      "data_source": "comprehensive historical database",
+      "date_range": "1900-01-01 to 2026-12-16",
+      "location": "global"
+     },
+     {
+      "figure_name": "Lydia Reynes",
+      "relationship_type": "mother"
+     },
+     {
+      "figure_name": "Julian Brecht",
+      "relationship_type": "spouse"
+     }
+    ]
+   },
+   {
+    "tool": "genealogy_query",
+    "args": {
+     "individual_name": "<the value found in step 1>",
+     "relationship_type": "mother",
+     "output_format": "text"
+    },
+    "failed": [
+     {
+      "individual_name": "Julian Brecht",
+      "relationship_type": "grandparent",
+      "name_variants": true,
+      "output_format": "json"
+     },
+     {
+      "individual_name": "Julian Brecht",
+      "relationship_type": "mother",
+      "name_variants": true,
+      "output_format": "json"
+     }
+    ]
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 3,
+  "runs_seen": 11,
+  "runs_solved": 9
+ },
+ "On which day of the week did Edgar Wenton’s father die, according to the Gregorian calendar? Give the English weekday name.": {
+  "steps": [
+   {
+    "tool": "genealogy_query",
+    "args": {
+     "person_name": "Edgar Wenton",
+     "relationship_type": "father",
+     "output_format": "detailed"
+    },
+    "failed": []
+   },
+   {
+    "tool": "historical_figure_info",
+    "args": {
+     "name": "<the value found in step 1>",
+     "information_type": "date_of_death"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "04620eff55934d7e8150509e796944b3",
+  "server_calls_then": 2,
+  "runs_seen": 11,
+  "runs_solved": 9
+ },
+ "What was the first name of the author’s child who helped adapt When the Lamps Return for the stage?": {
+  "steps": [
+   {
+    "tool": "author_lookup",
+    "args": {
+     "title": "When the Lamps Return",
+     "work_type": "book",
+     "contributors": true
+    },
+    "failed": [
+     {
+      "title": "When the Lamps Return",
+      "work_type": "play",
+      "fuzzy_search": true,
+      "language": "English",
+      "contributors": true
+     },
+     {
+      "title": "When the Lamps Return",
+      "work_type": "play",
+      "fuzzy_search": true,
+      "contributors": true
+     },
+     {
+      "title": "When the Lamps Return",
+      "work_type": "play",
+      "contributors": true
+     },
+     {
+      "title": "When the Lamps Return stage adaptation",
+      "work_type": "play",
+      "fuzzy_search": true,
+      "contributors": true
+     }
+    ]
+   },
+   {
+    "tool": "enhanced_family_relationship_finder",
+    "args": {
+     "individual_name": "<the value found in step 1>",
+     "relationship_type": "child",
+     "include_extended_family": false
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "10a8650467364215b7849e38979c5dda",
+  "server_calls_then": 2,
+  "runs_seen": 11,
+  "runs_solved": 9
+ },
+ "How would the first name of the architect of the park linking Meadowgate Gardens to the zoo be spelled with its letters in alphabetical order?": {
+  "steps": [
+   {
+    "tool": "geo_link_finder",
+    "args": {
+     "locations": [
+      "Meadowgate Gardens",
+      "zoo"
+     ],
+     "connection_type": "direct",
+     "data_source": "database",
+     "output_format": "text",
+     "search_radius": 5
+    },
+    "failed": [
+     {
+      "locations": [
+       "Meadowgate Gardens",
+       "the zoo"
+      ],
+      "connection_type": "indirect",
+      "data_source": "database",
+      "output_format": "text",
+      "search_radius": 5
+     },
+     {
+      "locations": [
+       "Meadowgate Gardens",
+       "the zoo"
+      ],
+      "connection_type": "indirect",
+      "data_source": "database",
+      "output_format": "text",
+      "search_radius": 50,
+      "time_period": "1900-2000"
+     },
+     {
+      "locations": [
+       "Meadowgate Gardens",
+       "the zoo"
+      ],
+      "connection_type": "indirect",
+      "data_source": "database",
+      "output_format": "text",
+      "search_radius": 10
+     },
+     {
+      "locations": [
+       "Meadowgate Gardens",
+       "the zoo"
+      ],
+      "connection_type": "historical",
+      "data_source": "database",
+      "output_format": "list",
+      "search_radius": 10,
+      "time_period": "1900-2000"
+     },
+     {
+      "locations": [
+       "Meadowgate Gardens",
+       "the zoo"
+      ],
+      "connection_type": "indirect",
+      "data_source": "database",
+      "output_format": "text",
+      "search_radius": 20
+     },
+     {
+      "locations": [
+       "Meadowgate Gardens",
+       "the zoo"
+      ],
+      "connection_type": "indirect",
+      "data_source": "user-uploaded",
+      "output_format": "list",
+      "search_radius": 50
+     }
+    ]
+   },
+   {
+    "tool": "historical_figure_lookup",
+    "args": {
+     "landmark_name": "<the value found in step 1>",
+     "output_format": "detailed",
+     "figure_role": "architect"
+    },
+    "failed": [
+     {
+      "landmark_name": "Meadowgate Gardens",
+      "output_format": "detailed"
+     },
+     {
+      "landmark_name": "park linking Meadowgate Gardens to the zoo",
+      "output_format": "detailed",
+      "figure_role": "architect"
+     },
+     {
+      "landmark_name": "park linking Meadowgate Gardens to the zoo",
+      "time_period": {
+       "start_year": 1900,
+       "end_year": 2000
+      },
+      "output_format": "biographical",
+      "figure_role": "architect"
+     },
+     {
+      "landmark_name": "Meadowgate Gardens Park",
+      "time_period": {
+       "start_year": 1900,
+       "end_year": 2000
+      },
+      "output_format": "biographical",
+      "figure_role": "architect"
+     },
+     {
+      "landmark_name": "Meadowgate Gardens Park",
+      "time_period": {
+       "start_year": 1800,
+       "end_year": 2100
+      },
+      "output_format": "biographical",
+      "figure_role": "architect"
+     },
+     {
+      "landmark_name": "park linking Meadowgate Gardens to the zoo",
+      "output_format": "biographical",
+      "figure_role": "architect"
+     }
+    ]
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 11,
+  "runs_solved": 7
+ },
+ "What is the eight-bit ASCII binary code of the last letter of the first name of the spouse of the director of Ash on Glass in lowercase?": {
+  "steps": [
+   {
+    "tool": "film_director_lookup",
+    "args": {
+     "film_titles": [
+      "Ash on Glass"
+     ]
+    },
+    "failed": []
+   },
+   {
+    "tool": "relationship_query",
+    "args": {
+     "individual_name": "<the value found in step 1>",
+     "relationship_type": "spouse",
+     "output_format": "name"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "04620eff55934d7e8150509e796944b3",
+  "server_calls_then": 2,
+  "runs_seen": 11,
+  "runs_solved": 10
+ },
+ "How many times does the letter “l” appear in the surname of the daughter of Arlen Mayne’s opponent in the 2008 presidential election?": {
+  "steps": [
+   {
+    "tool": "election_opponent_finder",
+    "args": {
+     "candidate_name": "Arlen Mayne",
+     "election_year": 2008,
+     "election_type": "general",
+     "output_format": "detailed"
+    },
+    "failed": []
+   },
+   {
+    "tool": "family_relationship_finder",
+    "args": {
+     "individual_name": "<the value found in step 1>",
+     "relationship_type": "child",
+     "data_source": "biographical_database",
+     "output_format": "list"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "04620eff55934d7e8150509e796944b3",
+  "server_calls_then": 2,
+  "runs_seen": 11,
+  "runs_solved": 10
+ },
+ "How many distinct two-letter combinations occur in the first name of the director of the 1977 film that shares its title with Evan Rhodes’s third solo album? Keep the letters in their original order.": {
+  "steps": [
+   {
+    "tool": "cross_reference_media_titles",
+    "args": {
+     "album_artist": "Evan Rhodes",
+     "album_number": 3,
+     "media_type": [
+      "album",
+      "film"
+     ],
+     "output_details": true
+    },
+    "failed": []
+   },
+   {
+    "tool": "film_director_lookup",
+    "args": {
+     "film_title": "<the value found in step 1>",
+     "exact_match": true,
+     "output_format": "name_only",
+     "release_year": 1977
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 11,
+  "runs_solved": 10
+ },
+ "What is the ASCII code of the last letter of the last name of Dorian Keswick's paternal grandfather in lowercase?": {
+  "steps": [
+   {
+    "tool": "historical_genealogy_lookup",
+    "args": {
+     "name": "Dorian Keswick",
+     "contextual_information": false,
+     "language": "en",
+     "relationships": true
+    },
+    "failed": []
+   },
+   {
+    "tool": "historical_genealogy_query",
+    "args": {
+     "figure_name": "<the value found in step 1>",
+     "relationship_type": "parentage",
+     "output_format": "text"
+    },
+    "failed": [
+     {
+      "figure_name": "Dorian Keswick",
+      "relationship_type": "parentage",
+      "output_format": "text"
+     },
+     {
+      "figure_name": "Dorian Keswick",
+      "relationship_type": "parentage"
+     },
+     {
+      "figure_name": "Dorian Keswick",
+      "relationship_type": "parentage",
+      "output_format": "json"
+     }
+    ]
+   }
+  ],
+  "other_failed": {},
+  "from_run": "04620eff55934d7e8150509e796944b3",
+  "server_calls_then": 3,
+  "runs_seen": 11,
+  "runs_solved": 10
+ },
+ "How many times does the letter \"s\" appear in the first name of the founder of the organization that published River Almanac?": {
+  "steps": [
+   {
+    "tool": "enhanced_publication_info_retriever",
+    "args": {
+     "title": "River Almanac",
+     "exact_match": true,
+     "include_metadata": true
+    },
+    "failed": []
+   },
+   {
+    "tool": "founder_lookup",
+    "args": {
+     "organization_name": "<the value found in step 1>",
+     "include_details": true,
+     "output_format": "detailed"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "04620eff55934d7e8150509e796944b3",
+  "server_calls_then": 2,
+  "runs_seen": 11,
+  "runs_solved": 9
+ },
+ "What is the eight-bit ASCII binary code of the first letter of the first name of the father of the director of Late Innings in lowercase?": {
+  "steps": [
+   {
+    "tool": "film_director_lookup",
+    "args": {
+     "film_title": "Late Innings"
+    },
+    "failed": []
+   },
+   {
+    "tool": "family_relationship_finder",
+    "args": {
+     "individual_name": "<the value found in step 1>",
+     "relationship_type": "father",
+     "include_additional_info": true
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "04620eff55934d7e8150509e796944b3",
+  "server_calls_then": 2,
+  "runs_seen": 11,
+  "runs_solved": 10
+ },
+ "What is the closest palindrome to the last year the Albanian party that Dorian Kelmar belonged to held power?": {
+  "steps": [
+   {
+    "tool": "political_affiliation_finder",
+    "args": {
+     "name": "Dorian Kelmar",
+     "region": "Albania",
+     "time_period": "",
+     "name_variations": [],
+     "political_system": "",
+     "affiliation_accuracy": 0.9,
+     "additional_context": [
+      "Dorian Kelmar Albania party"
+     ]
+    },
+    "failed": []
+   },
+   {
+    "tool": "historical_event_finder",
+    "args": {
+     "event_name": "<the value found in step 1>",
+     "country": "Albania",
+     "event_type": "political_party_power",
+     "output_format": "year",
+     "time_period": "",
+     "significance_level": "national"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 9
+ },
+ "How many fewer letters are in Nora Eld’s surname than in the first name of the daughter of Arlen Mayne’s opponent in the 2008 presidential election?": {
+  "steps": [
+   {
+    "tool": "election_opponent_finder",
+    "args": {
+     "political_figure": "Arlen Mayne",
+     "election_year": 2008,
+     "election_type": "presidential"
+    },
+    "failed": []
+   },
+   {
+    "tool": "enhanced_family_relationship_query",
+    "args": {
+     "individual_name": "<the value found in step 1>",
+     "relationship_type": "children",
+     "data_source": "biography database",
+     "output_format": "list",
+     "include_details": true,
+     "max_results": 10
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "04620eff55934d7e8150509e796944b3",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 9
+ },
+ "What is the length of the longest substring that consists of letters that follow each other directly in the alphabet in the last name of the spouse of the director of Winter Orchard?": {
+  "steps": [
+   {
+    "tool": "film_director_lookup",
+    "args": {
+     "film_title": "Winter Orchard",
+     "language": "en",
+     "exact_match": true
+    },
+    "failed": []
+   },
+   {
+    "tool": "biographical_relationship_finder",
+    "args": {
+     "person_name": "<the value found in step 1>",
+     "relationship_type": "spouse",
+     "name_variation_handling": true,
+     "output_format": "detailed"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 9
+ },
+ "What is the year following the year of birth of the author whose short stories are collected in Copper Narrows?": {
+  "steps": [
+   {
+    "tool": "author_lookup",
+    "args": {
+     "titles": [
+      "Copper Narrows"
+     ],
+     "fuzzy_search": true,
+     "output_format": "detailed"
+    },
+    "failed": []
+   },
+   {
+    "tool": "birth_year_lookup",
+    "args": {
+     "name": "<the value found in step 1>",
+     "data_source": "literary_db",
+     "output_format": "year"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "04620eff55934d7e8150509e796944b3",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 9
+ },
+ "What is the closest palindrome to the year of birth of the plaintiff in the 1892 Copper Loom Patent Case?": {
+  "steps": [
+   {
+    "tool": "legal_case_info_extractor",
+    "args": {
+     "case_name": "Copper Loom Patent Case",
+     "year": 1892,
+     "party_type": "plaintiff",
+     "output_format": "json"
+    },
+    "failed": [
+     {
+      "case_name": "1892 Copper Loom Patent Case",
+      "year": 1892,
+      "party_type": "plaintiff",
+      "case_type": "civil",
+      "legal_issues": [
+       "patent"
+      ],
+      "output_format": "json"
+     },
+     {
+      "case_name": "Copper Loom Patent",
+      "year": 1892,
+      "party_type": "plaintiff",
+      "case_type": "civil",
+      "legal_issues": [
+       "patent"
+      ],
+      "output_format": "json"
+     },
+     {
+      "case_name": "1892 Copper Loom Patent Case",
+      "year": 1892,
+      "party_type": "both",
+      "jurisdiction": "fictional",
+      "case_type": "civil",
+      "legal_issues": [
+       "patent"
+      ],
+      "output_format": "json"
+     }
+    ]
+   },
+   {
+    "tool": "biographical_data_retriever",
+    "args": {
+     "name": "<the value found in step 1>",
+     "data_type": "birth_date",
+     "source": {
+      "primary": "well-known biographical database"
+     },
+     "accuracy_level": "high"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 9
+ },
+ "What is the sum of the distinct prime factors of the founding year of the publisher of Coastal Outlook?": {
+  "steps": [
+   {
+    "tool": "publication_info_retriever",
+    "args": {
+     "publication_name": "Coastal Outlook",
+     "info_type": [
+      "publisher"
+     ]
+    },
+    "failed": [
+     {
+      "publication_name": "Seaward Institute Press",
+      "info_type": [
+       "publication_date"
+      ]
+     }
+    ]
+   },
+   {
+    "tool": "historical_fact_retriever",
+    "args": {
+     "query": "Seaward Institute founded",
+     "depth": "summary",
+     "source_reliability": "high"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "04620eff55934d7e8150509e796944b3",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 7
+ },
+ "What is the eight-bit ASCII binary code of the last letter of the first name of Giles Wickford's paternal grandmother in lowercase?": {
+  "steps": [
+   {
+    "tool": "genealogy_query",
+    "args": {
+     "individual_name": "Giles Wickford",
+     "relationship_type": "parent",
+     "include_titles": true,
+     "output_format": "simple"
+    },
+    "failed": [
+     {
+      "individual_name": "Giles Wickford",
+      "relationship_type": "ancestor",
+      "output_format": "detailed"
+     },
+     {
+      "individual_name": "Giles Wickford",
+      "relationship_type": "ancestor",
+      "output_format": "detailed",
+      "include_titles": true
+     },
+     {
+      "individual_name": "Giles Wickford paternal grandmother",
+      "relationship_type": "parent",
+      "output_format": "simple",
+      "include_titles": true
+     },
+     {
+      "individual_name": "Wickford family",
+      "relationship_type": "ancestor",
+      "output_format": "detailed",
+      "include_titles": true
+     },
+     {
+      "individual_name": "Sir Ambrose Wickford mother",
+      "relationship_type": "parent",
+      "output_format": "simple",
+      "include_titles": true
+     }
+    ]
+   },
+   {
+    "tool": "historical_family_tree_lookup",
+    "args": {
+     "name": "<the value found in step 1>",
+     "birth_year": null,
+     "death_year": null,
+     "relationship": "mother",
+     "contextual_info": false
+    },
+    "failed": [
+     {
+      "name": "Giles Wickford",
+      "relationship": "father"
+     },
+     {
+      "name": "<the value found in step 1>",
+      "relationship": "mother"
+     },
+     {
+      "name": "Giles Wickford",
+      "relationship": "grandparents"
+     },
+     {
+      "name": "Gyles Wickford",
+      "relationship": "father"
+     },
+     {
+      "name": "Giles Wickforde",
+      "relationship": "father"
+     },
+     {
+      "name": "Giles Wickford",
+      "relationship": "siblings"
+     }
+    ]
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 3,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "In what year, one year before its current name was adopted, would the division in which the Elmhurst Comets finished fourth in 2009 still have had its old name?": {
+  "steps": [
+   {
+    "tool": "nfl_standings_query",
+    "args": {
+     "team_name": "Elmhurst Comets",
+     "year": 2009,
+     "output_format": "division_placement"
+    },
+    "failed": []
+   },
+   {
+    "tool": "historical_sports_data_query",
+    "args": {
+     "league": "Coastal League",
+     "division_name": "<the value found in step 1>",
+     "query_type": "name_adoption_year"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "04620eff55934d7e8150509e796944b3",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 9
+ },
+ "What is the first letter of the last name of the mother of the director of The Fig Orchard in lowercase?": {
+  "steps": [
+   {
+    "tool": "film_info_retriever",
+    "args": {
+     "film_title": "The Fig Orchard",
+     "info_type": "director"
+    },
+    "failed": []
+   },
+   {
+    "tool": "enhanced_family_relationship_finder",
+    "args": {
+     "individual_name": "<the value found in step 1>",
+     "relationship_type": "mother"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "04620eff55934d7e8150509e796944b3",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 9
+ },
+ "How many additional letters does the first name of Adelaide Rowan have compared to the last name of the father of the director of Paper Regatta?": {
+  "steps": [
+   {
+    "tool": "movie_info_retriever",
+    "args": {
+     "movie_title": "Paper Regatta",
+     "information_type": [
+      "director"
+     ]
+    },
+    "failed": []
+   },
+   {
+    "tool": "family_relationship_finder",
+    "args": {
+     "individual_name": "<the value found in step 1>",
+     "relationship_type": "father"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 9
+ },
+ "What is the eight-bit ASCII binary code of the last letter of the first name of Tomas Varen's maternal grandfather in lowercase?": {
+  "steps": [
+   {
+    "tool": "historical_genealogy_lookup",
+    "args": {
+     "figure_name": "Tomas Varen",
+     "relationship_type": "mother",
+     "data_source": "historical_societies",
+     "output_format": "text"
+    },
+    "failed": [
+     {
+      "figure_name": "Elza Havel",
+      "relationship_type": "father"
+     }
+    ]
+   },
+   {
+    "tool": "historical_genealogy_query",
+    "args": {
+     "figure_name": "<the value found in step 1>",
+     "relationship_type": "father",
+     "output_format": "text"
+    },
+    "failed": [
+     {
+      "figure_name": "Tomas Varen",
+      "relationship_type": "<the value found in step 1>",
+      "output_format": "text"
+     },
+     {
+      "figure_name": "Tomas Varen",
+      "relationship_type": "<the value found in step 1>"
+     }
+    ]
+   }
+  ],
+  "other_failed": {},
+  "from_run": "04620eff55934d7e8150509e796944b3",
+  "server_calls_then": 3,
+  "runs_seen": 9,
+  "runs_solved": 9
+ },
+ "How many times does the letter i occur in the first name of the developer of the 2003 remake of Copper Finch Games’ 1983 vehicular combat game?": {
+  "steps": [
+   {
+    "tool": "game_identifier",
+    "args": {
+     "year": 1983,
+     "genre": "vehicular combat",
+     "developer": "Copper Finch Games",
+     "partial_match": false
+    },
+    "failed": []
+   },
+   {
+    "tool": "game_info_retriever",
+    "args": {
+     "game_title": "<the value found in step 1>",
+     "release_year": 2003,
+     "info_type": [
+      "developer"
+     ]
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "04620eff55934d7e8150509e796944b3",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 9
+ },
+ "What is the reverse order of the letters in the first name of the spouse of the director of Ash on Glass?": {
+  "steps": [
+   {
+    "tool": "film_info_retriever",
+    "args": {
+     "film_title": "Ash on Glass",
+     "information_type": [
+      "director"
+     ],
+     "detailed": false
+    },
+    "failed": []
+   },
+   {
+    "tool": "relationship_finder",
+    "args": {
+     "person_name": "<the value found in step 1>",
+     "relationship_types": [
+      "spouse"
+     ],
+     "output_format": "text"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "04620eff55934d7e8150509e796944b3",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 9
+ },
+ "How many consonants are there in the first name of Florian Garnet's paternal grandfather?": {
+  "steps": [
+   {
+    "tool": "historical_family_retriever",
+    "args": {
+     "name": "Florian Garnet",
+     "relationship": "father",
+     "include_titles": false,
+     "historical_context": false
+    },
+    "failed": []
+   },
+   {
+    "tool": "genealogy_query_tool",
+    "args": {
+     "name": "<the value found in step 1>",
+     "relationship": "father"
+    },
+    "failed": [
+     {
+      "name": "Florian Garnet",
+      "relationship": "father"
+     },
+     {
+      "name": "Florian Garnet",
+      "relationship": "grandparents"
+     },
+     {
+      "name": "Florian Garnett",
+      "relationship": "father"
+     }
+    ]
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 3,
+  "runs_seen": 9,
+  "runs_solved": 9
+ },
+ "What is the sum of all the digits in the day, month and year of the date of death of Renald of Estin's father?": {
+  "steps": [
+   {
+    "tool": "genealogy_query",
+    "args": {
+     "individual_name": "Renald of Estin",
+     "relationship_type": "father",
+     "data_source": {
+      "database_name": "MedievalGenealogyDB",
+      "access_level": "public"
+     },
+     "name_variants": [
+      "Reynald of Estin",
+      "Renald Estin"
+     ],
+     "output_format": "json",
+     "include_dates": true
+    },
+    "failed": []
+   },
+   {
+    "tool": "historical_biography_retriever",
+    "args": {
+     "name": "<the value found in step 1>",
+     "data_type": "date_of_death",
+     "exact_match": true,
+     "language": "en",
+     "source_reliability": "high"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "04620eff55934d7e8150509e796944b3",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 6
+ },
+ "What is the ASCII code of the last letter of the last name of the spouse of the director of Beyond the Mill in lowercase?": {
+  "steps": [
+   {
+    "tool": "film_info_retriever",
+    "args": {
+     "film_title": "Beyond the Mill",
+     "information_type": "director",
+     "exact_match": true
+    },
+    "failed": []
+   },
+   {
+    "tool": "relationship_query",
+    "args": {
+     "individual_name": "<the value found in step 1>",
+     "relationship_type": "spouse",
+     "historical_context": false,
+     "multiple_results": false,
+     "relationship_status": "current"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 9
+ },
+ "How many distinct two-letter combinations occur in the first name of the daughter of Iris West’s co-sponsor on the resolution to reopen trade with Lydora? Keep the letters in their original order.": {
+  "steps": [
+   {
+    "tool": "resolution_sponsor_finder",
+    "args": {
+     "resolution_topic": "reopen trade with Lydora",
+     "known_sponsor": "Iris West",
+     "output_format": "list"
+    },
+    "failed": []
+   },
+   {
+    "tool": "family_relationship_query",
+    "args": {
+     "individual_name": "<the value found in step 1>",
+     "relationship_type": "all",
+     "gender": "female",
+     "output_format": "list"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "04620eff55934d7e8150509e796944b3",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 7
+ },
+ "How many different letters are in the first name of the playwright whose play was adapted into the film featuring Lantern Overture?": {
+  "steps": [
+   {
+    "tool": "adaptation_finder",
+    "args": {
+     "film_adaptation": true,
+     "musical_arrangement": "Lantern Overture",
+     "output_format": "detailed"
+    },
+    "failed": []
+   },
+   {
+    "tool": "author_lookup",
+    "args": {
+     "title": "<the value found in step 1>",
+     "output_format": "detailed"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "What are the first ten letters of the name of the institution attended by the author of Embers in the Port, ignoring spaces?": {
+  "steps": [
+   {
+    "tool": "author_lookup",
+    "args": {
+     "title": "Embers in the Port",
+     "include_coauthors": true,
+     "output_format": "detailed"
+    },
+    "failed": []
+   },
+   {
+    "tool": "education_lookup",
+    "args": {
+     "name": "<the value found in step 1>",
+     "output_format": "detailed"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 7
+ },
+ "What is the ASCII code of the last letter of the first name of Florian Garnet's paternal grandfather in lowercase?": {
+  "steps": [
+   {
+    "tool": "historical_family_retriever",
+    "args": {
+     "name": "Florian Garnet",
+     "relationship": "father"
+    },
+    "failed": []
+   },
+   {
+    "tool": "genealogy_lookup",
+    "args": {
+     "figure_name": "<the value found in step 1>",
+     "relationship_type": "father",
+     "historical_context": {
+      "include": false
+     }
+    },
+    "failed": [
+     {
+      "figure_name": "Florian Garnet",
+      "relationship_type": "father"
+     },
+     {
+      "figure_name": "Florian Garnet",
+      "relationship_type": "grandparents",
+      "historical_context": {
+       "include": false
+      }
+     },
+     {
+      "figure_name": "Florian Garnett",
+      "relationship_type": "father",
+      "historical_context": {
+       "include": false
+      }
+     },
+     {
+      "figure_name": "Florian Garnet",
+      "relationship_type": "father",
+      "historical_context": {
+       "include": false
+      }
+     }
+    ]
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 3,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "What is the eight-bit ASCII binary code of the last letter of the first name of the father of the director of Paper Regatta in lowercase?": {
+  "steps": [
+   {
+    "tool": "film_info_retriever",
+    "args": {
+     "film_title": "Paper Regatta",
+     "information_type": "director",
+     "exact_match": true
+    },
+    "failed": []
+   },
+   {
+    "tool": "enhanced_family_relationship_finder",
+    "args": {
+     "individual_names": [
+      "<the value found in step 1>"
+     ],
+     "relationship_types": [
+      "father"
+     ],
+     "name_variations": true,
+     "contextual_information": false,
+     "relationship_depth": 1,
+     "output_format": "json"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "What is the sum of the digits of the year when the publisher of Signal Lantern was founded?": {
+  "steps": [
+   {
+    "tool": "publication_publisher_finder",
+    "args": {
+     "publication_name": "Signal Lantern",
+     "database": "publications_db",
+     "exact_match": true
+    },
+    "failed": []
+   },
+   {
+    "tool": "organization_founding_date_retriever",
+    "args": {
+     "organization_name": "<the value found in step 1>",
+     "data_source": "database",
+     "output_format": "year"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "What is the eight-bit ASCII binary code of the first letter of the last name of Armand II's paternal grandmother in lowercase?": {
+  "steps": [
+   {
+    "tool": "historical_genealogy_lookup",
+    "args": {
+     "figure_name": "Armand II",
+     "relationship_type": "father",
+     "historical_context": false
+    },
+    "failed": [
+     {
+      "figure_name": "Armand I",
+      "relationship_type": "mother",
+      "historical_context": false
+     }
+    ]
+   },
+   {
+    "tool": "historical_relationship_finder",
+    "args": {
+     "figure_name": "Armand I",
+     "relationship_type": "mother",
+     "name_variations": true,
+     "historical_context": "",
+     "ambiguity_resolution": "lenient",
+     "data_source_priority": [
+      "primary_sources",
+      "secondary_sources",
+      "tertiary_sources"
+     ]
+    },
+    "failed": [
+     {
+      "figure_name": "Armand II",
+      "relationship_type": "<the value found in step 1>",
+      "name_variations": true,
+      "historical_context": "",
+      "ambiguity_resolution": "lenient",
+      "data_source_priority": [
+       "primary_sources",
+       "secondary_sources",
+       "tertiary_sources"
+      ]
+     },
+     {
+      "figure_name": "Armand II",
+      "relationship_type": "<the value found in step 1>",
+      "name_variations": true,
+      "ambiguity_resolution": "lenient",
+      "historical_context": ""
+     },
+     {
+      "figure_name": "Armand II",
+      "relationship_type": "<the value found in step 1>",
+      "name_variations": true,
+      "ambiguity_resolution": "lenient"
+     },
+     {
+      "figure_name": "Armand II",
+      "relationship_type": "<the value found in step 1>",
+      "name_variations": true
+     },
+     {
+      "figure_name": "Armand II",
+      "relationship_type": "mother",
+      "name_variations": true,
+      "historical_context": "",
+      "ambiguity_resolution": "lenient"
+     },
+     {
+      "figure_name": "Armand 2",
+      "relationship_type": "<the value found in step 1>",
+      "name_variations": true,
+      "historical_context": "",
+      "ambiguity_resolution": "lenient"
+     }
+    ]
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 3,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "What is the first letter of the last name of Tahir Saran's paternal grandfather in lowercase?": {
+  "steps": [
+   {
+    "tool": "historical_genealogy_lookup",
+    "args": {
+     "individual_name": "Tahir Saran",
+     "name_variations": true,
+     "output_format": "json",
+     "include_dates": false,
+     "include_achievements": false
+    },
+    "failed": []
+   },
+   {
+    "tool": "historical_relationship_finder",
+    "args": {
+     "figure_name": "<the value found in step 1>",
+     "relationship_type": "father"
+    },
+    "failed": [
+     {
+      "figure_name": "Tahir Saran",
+      "relationship_type": "father"
+     },
+     {
+      "figure_name": "Tahir Saran",
+      "relationship_type": "grandparent"
+     },
+     {
+      "figure_name": "<the value found in step 1>",
+      "relationship_type": "father",
+      "name_variations": true
+     }
+    ]
+   }
+  ],
+  "other_failed": {},
+  "from_run": "9543add8baa04eae83579ff8ba63834f",
+  "server_calls_then": 3,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "What is the first name of the daughter of the legislator who co-sponsored the Reopen Trade with Lydora resolution with Iris West?": {
+  "steps": [
+   {
+    "tool": "legislative_sponsor_finder",
+    "args": {
+     "resolution_title": "Reopen Trade with Lydora",
+     "output_format": "detailed"
+    },
+    "failed": []
+   },
+   {
+    "tool": "enhanced_family_relationship_query",
+    "args": {
+     "individual_name": "<the value found in step 1>",
+     "include_details": true,
+     "max_results": 10,
+     "sort_order": "asc"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "What is the combined length of the first name and last name of Lara Chen's paternal grandfather?": {
+  "steps": [
+   {
+    "tool": "relationship_finder",
+    "args": {
+     "individual_name": "Lara Chen",
+     "relationship_type": "parent",
+     "output_format": "json"
+    },
+    "failed": [
+     {
+      "individual_name": "Lara Chen",
+      "relationship_type": "grandparent",
+      "output_format": "json"
+     },
+     {
+      "individual_name": "Lara Chen",
+      "relationship_type": "father",
+      "output_format": "text"
+     },
+     {
+      "individual_name": "Lara Chen",
+      "relationship_type": "father",
+      "output_format": "json"
+     }
+    ]
+   },
+   {
+    "tool": "historical_family_finder",
+    "args": {
+     "figure_name": "<the value found in step 1>",
+     "relationship_type": "father",
+     "historical_context": "",
+     "name_variants": true,
+     "include_extended_family": false,
+     "data_source_preference": "secondary"
+    },
+    "failed": [
+     {
+      "figure_name": "Lara Chen",
+      "relationship_type": "father",
+      "historical_context": "",
+      "name_variants": true,
+      "include_extended_family": false,
+      "data_source_preference": "secondary"
+     },
+     {
+      "figure_name": "Lara Chen",
+      "relationship_type": "father",
+      "name_variants": true
+     },
+     {
+      "figure_name": "Lara Chen",
+      "relationship_type": "father",
+      "name_variants": true,
+      "include_extended_family": false,
+      "data_source_preference": "secondary"
+     },
+     {
+      "figure_name": "Lara Chen",
+      "relationship_type": "father"
+     },
+     {
+      "figure_name": "Lara Chen",
+      "relationship_type": "mother",
+      "name_variants": true,
+      "include_extended_family": false,
+      "data_source_preference": "secondary"
+     },
+     {
+      "figure_name": "<the value found in step 1>",
+      "relationship_type": "children",
+      "name_variants": true,
+      "include_extended_family": false,
+      "data_source_preference": "secondary"
+     }
+    ]
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "What is the longest word in the name of the university attended by the author of The Violet Hourglass?": {
+  "steps": [
+   {
+    "tool": "book_info_retriever",
+    "args": {
+     "title": "The Violet Hourglass",
+     "author_only": true
+    },
+    "failed": []
+   },
+   {
+    "tool": "education_lookup",
+    "args": {
+     "name": "<the value found in step 1>",
+     "datasets": [
+      "author_bios",
+      "literary_database"
+     ],
+     "output_format": "detailed",
+     "include_multiple_entries": true,
+     "institution_type": "university"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "59752cc5f0c4482c8c60e062d7c1e45b",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "How many times does the letter \"n\" appear in the first name of the father of the director of Crane at Dusk?": {
+  "steps": [
+   {
+    "tool": "movie_info_retriever",
+    "args": {
+     "movie_title": "Crane at Dusk",
+     "information_type": "director",
+     "case_sensitive": false,
+     "language": "en",
+     "data_source": "IMDb"
+    },
+    "failed": []
+   },
+   {
+    "tool": "family_relationship_finder",
+    "args": {
+     "individual_name": "<the value found in step 1>",
+     "relationship_type": "father"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "How many times does the letter \"e\" appear in the name of the university attended by the author of The Violet Hourglass?": {
+  "steps": [
+   {
+    "tool": "book_author_finder",
+    "args": {
+     "book_title": "The Violet Hourglass",
+     "output_format": "name_only",
+     "multiple_authors": true
+    },
+    "failed": []
+   },
+   {
+    "tool": "education_lookup",
+    "args": {
+     "name": "<the value found in step 1>",
+     "data_source": "literary_bios",
+     "output_format": "text"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "What is the sum of all the digits in the day, month and year of when Paulo Soria's father died?": {
+  "steps": [
+   {
+    "tool": "family_relationship_finder",
+    "args": {
+     "individual_name": "Paulo Soria",
+     "relationship_type": "father",
+     "output_format": "name"
+    },
+    "failed": [
+     {
+      "individual_name": "Paulo Soria",
+      "relationship_type": "father",
+      "output_format": "detailed_info"
+     }
+    ]
+   },
+   {
+    "tool": "biographical_data_retriever",
+    "args": {
+     "figure_name": "<the value found in step 1>",
+     "data_type": "death_date",
+     "output_format": "text",
+     "language": "en",
+     "include_sources": false
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "What is the concatenation of the first letter of the first name and the last letter of the last name of the sibling of the actress who played Alice Gray in Winter at Elm Pier in lowercase?": {
+  "steps": [
+   {
+    "tool": "film_cast_search",
+    "args": {
+     "film_title": "Winter at Elm Pier",
+     "character_name": "Alice Gray"
+    },
+    "failed": []
+   },
+   {
+    "tool": "relationship_finder",
+    "args": {
+     "person_name": "<the value found in step 1>",
+     "relationship_type": "sibling",
+     "data_source": "biography_db",
+     "output_format": "list"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "What is the first letter of the last name of the paternal grandfather of Adil Koren in lowercase?": {
+  "steps": [
+   {
+    "tool": "genealogy_query",
+    "args": {
+     "figure_name": "Adil Koren",
+     "relationship_type": "father",
+     "data_source": {
+      "primary_source": "public records"
+     },
+     "handle_discrepancies": {
+      "enabled": true
+     }
+    },
+    "failed": []
+   },
+   {
+    "tool": "genealogy_lookup",
+    "args": {
+     "individual_name": "<the value found in step 1>",
+     "relationship_type": "father",
+     "name_variations": true,
+     "output_format": "json"
+    },
+    "failed": [
+     {
+      "individual_name": "Adil Koren",
+      "relationship_type": "father",
+      "name_variations": true,
+      "output_format": "json"
+     },
+     {
+      "figure_name": "Adil Koren",
+      "relationship_type": "father",
+      "data_source": {
+       "primary_source": "default"
+      }
+     },
+     {
+      "individual_name": "Adil Koren",
+      "relationship_type": "grandparents",
+      "name_variations": true,
+      "output_format": "json"
+     },
+     {
+      "individual_name": "Adil Koren",
+      "relationship_type": "father",
+      "data_source": "default",
+      "handle_discrepancies": {
+       "enabled": true,
+       "discrepancy_strategy": "most_common"
+      }
+     },
+     {
+      "individual_name": "Adil Koren",
+      "relationship_type": "father",
+      "name_variations": true,
+      "data_source": "default",
+      "time_period": "",
+      "location": "",
+      "output_format": "json"
+     }
+    ]
+   }
+  ],
+  "other_failed": {},
+  "from_run": "59752cc5f0c4482c8c60e062d7c1e45b",
+  "server_calls_then": 3,
+  "runs_seen": 9,
+  "runs_solved": 7
+ },
+ "How many unique letters are there in the last name of the producer of the 1994 American animated epic musical film which June Corven animated?": {
+  "steps": [
+   {
+    "tool": "film_identifier",
+    "args": {
+     "year": 1994,
+     "contributors": [
+      {
+       "name": "June Corven",
+       "role": "animator"
+      }
+     ],
+     "genre": "animated"
+    },
+    "failed": [
+     {
+      "year": 1994,
+      "genre": "animated",
+      "language": "English",
+      "country": "United States",
+      "contributors": [
+       {
+        "name": "June Corven",
+        "role": "animator"
+       }
+      ]
+     },
+     {
+      "year": 1994,
+      "genre": "animated musical",
+      "language": "English",
+      "country": "United States",
+      "contributors": [
+       {
+        "name": "June Corven",
+        "role": "animator"
+       }
+      ]
+     },
+     {
+      "year": 1994,
+      "genre": "animated",
+      "language": "English",
+      "country": "United States",
+      "runtime": null,
+      "contributors": [
+       {
+        "name": "June Corven",
+        "role": "animator"
+       }
+      ]
+     },
+     {
+      "year": 1994,
+      "genre": "animated epic musical",
+      "language": "English",
+      "country": "United States",
+      "runtime": null,
+      "contributors": [
+       {
+        "name": "June Corven",
+        "role": "animator"
+       }
+      ]
+     },
+     {
+      "year": 1994,
+      "genre": "animated musical",
+      "language": "English",
+      "country": "United States",
+      "runtime": null,
+      "contributors": [
+       {
+        "name": "June Corven",
+        "role": "animator"
+       }
+      ]
+     },
+     {
+      "year": 1994,
+      "genre": "musical",
+      "language": "English",
+      "country": "United States",
+      "contributors": [
+       {
+        "name": "June Corven",
+        "role": "animator"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tool": "film_info_retriever",
+    "args": {
+     "film_titles": [
+      "<the value found in step 1>"
+     ],
+     "year": 1994,
+     "info_type": [
+      "producer"
+     ]
+    },
+    "failed": [
+     {
+      "film_titles": [
+       "The Lion King"
+      ],
+      "year": 1994,
+      "info_type": [
+       "producer"
+      ]
+     }
+    ]
+   }
+  ],
+  "other_failed": {},
+  "from_run": "59752cc5f0c4482c8c60e062d7c1e45b",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "How many consonants are there in the first name of the paternal grandfather of Theo Darcel?": {
+  "steps": [
+   {
+    "tool": "genealogy_lookup",
+    "args": {
+     "name": "Theo Darcel",
+     "relationship": "father",
+     "include_dates": false,
+     "database": "genealogical"
+    },
+    "failed": [
+     {
+      "name": "Theo Darcel",
+      "relationship": "ancestors",
+      "include_context": false
+     },
+     {
+      "name": "Darcel",
+      "relationship": "ancestors",
+      "database": "biographical",
+      "include_context": false
+     },
+     {
+      "name": "Theo Darcel",
+      "relationship": "ancestors",
+      "database": "historical",
+      "include_context": false
+     },
+     {
+      "name": "Theo Darcel",
+      "relationship": "ancestors",
+      "include_context": true,
+      "database": "genealogical"
+     },
+     {
+      "name": "Théodore Darcel",
+      "relationship": "ancestors",
+      "database": "biographical",
+      "include_context": false
+     }
+    ]
+   },
+   {
+    "tool": "historical_family_relationships",
+    "args": {
+     "figure_name": "<the value found in step 1>",
+     "relationship_type": [
+      "parent"
+     ],
+     "name_variations": true
+    },
+    "failed": [
+     {
+      "figure_name": "Theo Darcel",
+      "relationship_type": [
+       "parent"
+      ],
+      "name_variations": true
+     },
+     {
+      "figure_name": "Theo Darcel",
+      "relationship_type": [
+       "parent"
+      ]
+     },
+     {
+      "figure_name": "Theo Darcel",
+      "relationship_type": [
+       "grandparent"
+      ]
+     },
+     {
+      "figure_name": "Théo Darcel",
+      "relationship_type": [
+       "parent"
+      ],
+      "name_variations": true
+     },
+     {
+      "figure_name": "Théodore Darcel",
+      "relationship_type": [
+       "parent"
+      ],
+      "name_variations": true
+     }
+    ]
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "What is the reverse order of the letters in the last name of Julian Brecht's maternal grandmother?": {
+  "steps": [
+   {
+    "tool": "historical_relationship_finder",
+    "args": {
+     "figure_name": "Julian Brecht",
+     "relationship_type": "mother",
+     "historical_context": {},
+     "data_sources": [
+      "comprehensive_historical_database"
+     ],
+     "data_accuracy": "high"
+    },
+    "failed": []
+   },
+   {
+    "tool": "genealogy_lookup",
+    "args": {
+     "person_name": "<the value found in step 1>",
+     "relationship_type": "mother",
+     "name_variations": true,
+     "historical_context": false
+    },
+    "failed": [
+     {
+      "person_name": "Julian Brecht",
+      "relationship_type": "mother",
+      "name_variations": true,
+      "historical_context": false
+     },
+     {
+      "person_name": "Julian Brecht",
+      "relationship_type": "mother"
+     },
+     {
+      "person_name": "Julian Brecht",
+      "relationship_type": "mother",
+      "name_variations": true,
+      "historical_context": false,
+      "data_source_reliability": "high"
+     },
+     {
+      "person_name": "Julian Brecht",
+      "relationship_type": "grandparents",
+      "name_variations": true,
+      "historical_context": false,
+      "data_source_reliability": "high"
+     },
+     {
+      "person_name": "Julian Brecht",
+      "relationship_type": "mother",
+      "name_variations": true
+     }
+    ]
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 3,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "What is the eight-bit ASCII binary code of the last letter of the first name of the maternal grandmother of Isla Morse in lowercase?": {
+  "steps": [
+   {
+    "tool": "family_relationship_finder",
+    "args": {
+     "individual_names": [
+      "Isla Morse"
+     ],
+     "relationship_types": [
+      "mother"
+     ],
+     "data_source": "public_records",
+     "output_format": "name_only"
+    },
+    "failed": []
+   },
+   {
+    "tool": "relationship_finder",
+    "args": {
+     "individual_name": "<the value found in step 1>",
+     "relationship_type": "mother",
+     "output_format": "name_only"
+    },
+    "failed": [
+     {
+      "individual_name": "Isla Morse",
+      "relationship_type": "mother"
+     },
+     {
+      "individual_name": "Isla Morse",
+      "relationship_type": "mother",
+      "output_format": "name_only"
+     },
+     {
+      "individual_name": "Isla Morse",
+      "relationship_type": "grandparent",
+      "output_format": "name_only"
+     }
+    ]
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 3,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "What is the ASCII code of the last letter of the first name of the spouse of the director of The Glass Weir in lowercase?": {
+  "steps": [
+   {
+    "tool": "movie_info_retriever",
+    "args": {
+     "movie_title": "The Glass Weir",
+     "attributes": [
+      "director"
+     ],
+     "exact_match": true
+    },
+    "failed": []
+   },
+   {
+    "tool": "relationship_query",
+    "args": {
+     "individual_name": "<the value found in step 1>",
+     "data_source": "public_records",
+     "relationship_type": "spouse",
+     "name_variations": false,
+     "multiple_spouses": false
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "What is the binary ASCII code of the last letter of the surname of the actor who produced the second film in Ellis Crane’s Fourth Bell series? Give the lowercase letter’s eight-bit code.": {
+  "steps": [
+   {
+    "tool": "movie_writer_lookup",
+    "args": {
+     "writer_name": "Ellis Crane"
+    },
+    "failed": []
+   },
+   {
+    "tool": "film_producer_identifier",
+    "args": {
+     "film_title": "<the value found in step 1>",
+     "actor_filter": true
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "What is the eight-bit ASCII binary code of the last letter of the last name of Iain Fenwick's paternal grandmother in lowercase?": {
+  "steps": [
+   {
+    "tool": "genealogy_query",
+    "args": {
+     "name": "Iain Fenwick",
+     "relationship": "father",
+     "output_format": "json"
+    },
+    "failed": []
+   },
+   {
+    "tool": "genealogy_lookup",
+    "args": {
+     "individual_name": "<the value found in step 1>",
+     "relationship": "mother"
+    },
+    "failed": [
+     {
+      "individual_name": "Iain Fenwick",
+      "relationship": "<the value found in step 1>",
+      "name_variations": true
+     },
+     {
+      "individual_name": "Iain Fenwick",
+      "relationship": "<the value found in step 1>"
+     },
+     {
+      "full_name": "<the value found in step 1>",
+      "relationship": "mother"
+     },
+     {
+      "individual_name": "Iain Fenwick",
+      "relationship": "mother"
+     },
+     {
+      "individual_name": "Ian Fenwick",
+      "relationship": "<the value found in step 1>"
+     }
+    ]
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 3,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "Which year immediately preceded the year when the publisher of Tidal College Review was founded?": {
+  "steps": [
+   {
+    "tool": "journal_metadata_retriever",
+    "args": {
+     "journal_name": "Tidal College Review",
+     "include_history": false,
+     "output_format": "json",
+     "include_issn": false,
+     "include_impact_factor": false,
+     "include_indexing": false
+    },
+    "failed": []
+   },
+   {
+    "tool": "founding_date_retriever",
+    "args": {
+     "entity_name": "<the value found in step 1>",
+     "source": "database",
+     "output_format": "year",
+     "confidence_level": "high",
+     "query_complexity": "simple"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "What is the last name of the spouse of the director of The Empty Balcony?": {
+  "steps": [
+   {
+    "tool": "enhanced_film_director_lookup",
+    "args": {
+     "film_title": "The Empty Balcony",
+     "exact_match": true,
+     "handle_multiple_directors": true
+    },
+    "failed": []
+   },
+   {
+    "tool": "spouse_identifier",
+    "args": {
+     "person_name": "<the value found in step 1>",
+     "database": "people_db",
+     "database_type": "SQL",
+     "multiple_spouses": false,
+     "relationship_status": "current",
+     "case_sensitive": false
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "10a8650467364215b7849e38979c5dda",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "What is the combined length of the first name and last name of the spouse of the director of Before the Monsoon?": {
+  "steps": [
+   {
+    "tool": "movie_director_lookup",
+    "args": {
+     "movie_title": "Before the Monsoon",
+     "case_insensitive": true,
+     "output_format": "text",
+     "max_results": 1
+    },
+    "failed": []
+   },
+   {
+    "tool": "biographical_relationship_finder",
+    "args": {
+     "person_name": "<the value found in step 1>",
+     "relationship_type": "spouse",
+     "include_multiple": false,
+     "detail_level": "basic"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "How many distinct letters occur more than once in the last name of the spouse of the director of Winter Orchard?": {
+  "steps": [
+   {
+    "tool": "film_director_lookup",
+    "args": {
+     "film_title": "Winter Orchard"
+    },
+    "failed": []
+   },
+   {
+    "tool": "biographical_info_retriever",
+    "args": {
+     "person_name": "<the value found in step 1>",
+     "relationship_type": "spouse"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "Which year immediately preceded the year when the publisher of Paper Quay Review was founded?": {
+  "steps": [
+   {
+    "tool": "publication_info_retriever",
+    "args": {
+     "publication_title": "Paper Quay Review",
+     "info_type": "publisher",
+     "output_format": "text"
+    },
+    "failed": []
+   },
+   {
+    "tool": "company_info_retriever",
+    "args": {
+     "company_name": "<the value found in step 1>",
+     "information_type": "founding_date",
+     "include_variants": true,
+     "data_format": "json"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "How many distinct two-letter combinations occur in the first name of the Tidal Drift screenwriter who also wrote the feature starring Marek Sloan and Leona Kerr? Keep the letters in their original order.": {
+  "steps": [
+   {
+    "tool": "film_actor_query",
+    "args": {
+     "actors": [
+      "Marek Sloan",
+      "Leona Kerr"
+     ]
+    },
+    "failed": []
+   },
+   {
+    "tool": "screenwriter_finder",
+    "args": {
+     "film_titles": [
+      "Tidal Drift",
+      "<the value found in step 1>"
+     ],
+     "output_format": "detailed"
+    },
+    "failed": [
+     {
+      "film_titles": [
+       "Tidal Drift",
+       "<the value found in step 1>"
+      ],
+      "output_format": "list",
+      "collaboration_frequency": 2
+     }
+    ]
+   }
+  ],
+  "other_failed": {},
+  "from_run": "59752cc5f0c4482c8c60e062d7c1e45b",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "What is the nearest palindromic year to the birth year of Sophie Kern’s husband?": {
+  "steps": [
+   {
+    "tool": "relationship_finder",
+    "args": {
+     "person_name": "Sophie Kern",
+     "relationship_type": "spouse",
+     "context": "personal"
+    },
+    "failed": [
+     {
+      "person_name": "Sophie Kern",
+      "relationship_type": "partner"
+     }
+    ]
+   },
+   {
+    "tool": "sports_figure_bio_retriever",
+    "args": {
+     "name": "<the value found in step 1>",
+     "information_type": [
+      "date_of_birth"
+     ],
+     "detail_level": "summary"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "What is the eight-bit ASCII binary code of the first letter of the first name of Helena of Belden's maternal grandmother in lowercase?": {
+  "steps": [
+   {
+    "tool": "historical_relationship_finder",
+    "args": {
+     "figure_name": "Helena of Belden",
+     "relationship_type": "parent",
+     "output_format": "json"
+    },
+    "failed": [
+     {
+      "figure_name": "Helena of Belden",
+      "relationship_type": "grandparent",
+      "output_format": "text"
+     }
+    ]
+   },
+   {
+    "tool": "genealogy_query",
+    "args": {
+     "figure_name": "<the value found in step 1>",
+     "relationship_type": "mother"
+    },
+    "failed": [
+     {
+      "figure_name": "Helena of Belden",
+      "relationship_type": "mother"
+     },
+     {
+      "full_name": "<the value found in step 1>",
+      "relationship_type": "mother"
+     },
+     {
+      "figure_name": "Helena of Belden",
+      "relationship_type": "father"
+     },
+     {
+      "figure_name": "<the value found in step 1>",
+      "relationship_type": "child"
+     }
+    ]
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 3,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "How many letters are there in the longest word of the name of the university attended by the author of The Violet Hourglass?": {
+  "steps": [
+   {
+    "tool": "book_author_lookup",
+    "args": {
+     "book_title": "The Violet Hourglass"
+    },
+    "failed": []
+   },
+   {
+    "tool": "education_lookup",
+    "args": {
+     "name": "<the value found in step 1>",
+     "database_source": "biographies_db",
+     "output_format": "text"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "What is the ASCII code of the first letter of the first name of Helena of Belden's maternal grandmother in lowercase?": {
+  "steps": [
+   {
+    "tool": "historical_relationship_finder",
+    "args": {
+     "figure_name": "Helena of Belden",
+     "relationship_type": "mother",
+     "output_format": "text"
+    },
+    "failed": []
+   },
+   {
+    "tool": "genealogy_lookup",
+    "args": {
+     "person_name": "<the value found in step 1>",
+     "relationship_type": "mother"
+    },
+    "failed": [
+     {
+      "person_name": "Helena of Belden",
+      "relationship_type": "mother"
+     },
+     {
+      "person_name": "Helena of Belden",
+      "relationship_type": "mother",
+      "output_format": "text"
+     },
+     {
+      "person_name": "Helena of Belden",
+      "relationship_type": "father"
+     },
+     {
+      "person_name": "Helena Belden",
+      "relationship_type": "mother"
+     }
+    ]
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 3,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "How many distinct letters occur more than once in the first name of Laurent Savard's paternal grandfather?": {
+  "steps": [
+   {
+    "tool": "historical_relationship_finder",
+    "args": {
+     "figure_name": "Laurent Savard",
+     "relationship_type": "father",
+     "database_source": "Comprehensive Genealogy Archive",
+     "name_variants": true
+    },
+    "failed": []
+   },
+   {
+    "tool": "genealogy_query",
+    "args": {
+     "individual_name": "<the value found in step 1>",
+     "relationship_type": "father",
+     "data_source": [
+      "Genealogical Database"
+     ],
+     "name_variants": true
+    },
+    "failed": [
+     {
+      "individual_name": "Laurent Savard",
+      "relationship_type": "parents",
+      "data_source": [
+       "comprehensive genealogical database"
+      ],
+      "name_variants": true
+     },
+     {
+      "individual_name": "Laurent Savard",
+      "relationship_type": "father",
+      "data_source": [
+       "national records",
+       "comprehensive genealogical database"
+      ],
+      "name_variants": true
+     },
+     {
+      "individual_name": "Laurent Savard",
+      "relationship_type": "father",
+      "data_source": [
+       "Genealogical Database"
+      ],
+      "name_variants": true
+     },
+     {
+      "individual_name": "Laurent Savard",
+      "relationship_type": "father",
+      "data_source": [
+       "FamilySearch",
+       "Ancestry"
+      ]
+     },
+     {
+      "individual_name": "Laurent Savard",
+      "relationship_type": "father",
+      "data_source": [
+       "comprehensive genealogical database"
+      ],
+      "name_variants": true
+     },
+     {
+      "individual_name": "Laurent Savard",
+      "relationship_type": "father",
+      "data_source": [
+       "Fictional Genealogical Archive"
+      ],
+      "name_variants": true
+     }
+    ]
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 3,
+  "runs_seen": 9,
+  "runs_solved": 7
+ },
+ "What is the longest word in the name of the place where the author of Embers in the Port was educated?": {
+  "steps": [
+   {
+    "tool": "book_author_finder",
+    "args": {
+     "title": "Embers in the Port",
+     "exact_match": true,
+     "max_results": 1
+    },
+    "failed": []
+   },
+   {
+    "tool": "historical_figure_info",
+    "args": {
+     "name": "<the value found in step 1>",
+     "information_type": "education",
+     "output_format": "text"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "How many distinct letters occur more than once in the last name of Neil Ashby's paternal grandmother?": {
+  "steps": [
+   {
+    "tool": "historical_family_query",
+    "args": {
+     "figure_name": "Neil Ashby",
+     "relationship_type": "father",
+     "data_sources": [
+      "Ancestry",
+      "FamilySearch"
+     ],
+     "name_variations": true,
+     "data_accuracy": "high"
+    },
+    "failed": []
+   },
+   {
+    "tool": "genealogy_query",
+    "args": {
+     "figure_name": "Neil Ashby",
+     "output_format": "json",
+     "include_siblings": false,
+     "include_children": false,
+     "include_significant_events": false
+    },
+    "failed": []
+   },
+   {
+    "tool": "historical_family_query",
+    "args": {
+     "figure_name": "<the value found in step 2>",
+     "relationship_type": "mother",
+     "data_sources": [
+      "FamilySearch",
+      "Ancestry"
+     ],
+     "name_variations": true,
+     "time_period": {
+      "start_year": 1920,
+      "end_year": 2000
+     },
+     "data_accuracy": "<the value found in step 1>"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 3,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "How many letters are in the first name of the Cedar County character played by the actor who portrayed Captain Alec Rowan in Field Rounds?": {
+  "steps": [
+   {
+    "tool": "actor_identifier",
+    "args": {
+     "character_name": "Captain Alec Rowan",
+     "show_name": "Field Rounds",
+     "case_sensitive": false,
+     "exact_match": true
+    },
+    "failed": []
+   },
+   {
+    "tool": "role_identifier",
+    "args": {
+     "actor_name": "<the value found in step 1>",
+     "production_title": "Cedar County",
+     "fuzzy_matching": false,
+     "output_format": "text"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "What is the closest palindrome to the birth year of the king who issued the 1917 Birthday Honours in the United Kingdom?": {
+  "steps": [
+   {
+    "tool": "historical_event_identifier",
+    "args": {
+     "event_name": "Birthday Honours",
+     "year": 1917,
+     "country": "United Kingdom",
+     "output_format": "json"
+    },
+    "failed": []
+   },
+   {
+    "tool": "historical_figure_info",
+    "args": {
+     "name": "<the value found in step 1>",
+     "information_type": "birth_year",
+     "output_format": "integer"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "What is the longest run of adjacent letters in nondecreasing alphabetical order in the first name of the spouse of the director of Girls of Timber Hall? Use the first run in case of a tie.": {
+  "steps": [
+   {
+    "tool": "film_info_retriever",
+    "args": {
+     "film_title": "Girls of Timber Hall",
+     "information_type": "director",
+     "language": "English",
+     "alternative_titles": false
+    },
+    "failed": []
+   },
+   {
+    "tool": "biographical_info_retriever",
+    "args": {
+     "name": "<the value found in step 1>",
+     "information_type": [
+      "spouse"
+     ],
+     "allow_multiple_results": false,
+     "case_sensitive": false,
+     "source_preference": "official"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "What is the combined length of the first name and last name of the husband of Serena Wills's niece?": {
+  "steps": [
+   {
+    "tool": "family_relationship_finder",
+    "args": {
+     "person_name": "Serena Wills",
+     "relationship_type": "niece"
+    },
+    "failed": []
+   },
+   {
+    "tool": "biographical_info_retriever",
+    "args": {
+     "name": "<the value found in step 1>",
+     "relationship_type": "spouse",
+     "historical_context": true,
+     "output_format": "json",
+     "include_professional_details": false
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "What is the ASCII code of the last letter of the first name of the founder of the political party of Nalin Perera in lowercase?": {
+  "steps": [
+   {
+    "tool": "political_affiliation_finder",
+    "args": {
+     "name": "Nalin Perera"
+    },
+    "failed": []
+   },
+   {
+    "tool": "founder_identifier",
+    "args": {
+     "organization_name": "<the value found in step 1>",
+     "organization_type": "political_party",
+     "output_format": "text"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "How many times does the letter \"u\" appear in the first name of the mother of the person who plays Linn in The Islet of Lanterns?": {
+  "steps": [
+   {
+    "tool": "movie_cast_lookup",
+    "args": {
+     "movie_title": "The Islet of Lanterns",
+     "character_name": "Linn",
+     "include_additional_info": true
+    },
+    "failed": []
+   },
+   {
+    "tool": "biographical_info_retriever",
+    "args": {
+     "person_name": "<the value found in step 1>",
+     "relationship_type": "mother",
+     "output_format": "text",
+     "include_historical_context": false
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "What is the death year, written backwards, of the Norwegian botanist who assisted the chemist who introduced the L-index?": {
+  "steps": [
+   {
+    "tool": "chemist_identifier",
+    "args": {
+     "query": "L-index",
+     "contribution": "L-index",
+     "output_format": "detailed"
+    },
+    "failed": [
+     {
+      "query": "introduced the L-index",
+      "output_format": "detailed",
+      "include_awards": false
+     },
+     {
+      "query": "L-index 'L-index' introduced",
+      "output_format": "detailed"
+     },
+     {
+      "query": "chemistry 'L index' introduced 'L-index'",
+      "output_format": "detailed"
+     },
+     {
+      "query": "L index chemist L index",
+      "output_format": "detailed"
+     },
+     {
+      "query": "L-index bibliometric 'L index' 'L-index' 'Lindex' introduced",
+      "output_format": "detailed"
+     },
+     {
+      "query": "L-index introduced",
+      "contribution": "L-index",
+      "output_format": "detailed"
+     }
+    ]
+   },
+   {
+    "tool": "historical_biography_retriever",
+    "args": {
+     "name": "<the value found in step 1>",
+     "field_of_contribution": "botany",
+     "event_type": "death",
+     "year_range": [
+      1900,
+      2000
+     ],
+     "geographical_context": "Norway",
+     "detailed_time_specification": {
+      "start_year": 1900,
+      "end_year": 2000
+     }
+    },
+    "failed": [
+     {
+      "name": "L-index",
+      "field_of_contribution": "<the value found in step 1>",
+      "event_type": "major_contribution",
+      "year_range": [
+       1800,
+       2000
+      ],
+      "geographical_context": "global",
+      "detailed_time_specification": {
+       "start_year": 1800,
+       "end_year": 2000
+      }
+     },
+     {
+      "name": "Norwegian botanist assisted chemist",
+      "field_of_contribution": "botany",
+      "event_type": "major_contribution",
+      "year_range": [
+       1700,
+       2000
+      ],
+      "geographical_context": "Norway",
+      "detailed_time_specification": {
+       "start_year": 1700,
+       "end_year": 2000
+      }
+     },
+     {
+      "name": "<the value found in step 1>",
+      "field_of_contribution": "botany",
+      "geographical_context": "Norway",
+      "event_type": "major_contribution",
+      "detailed_time_specification": {
+       "start_year": 1900,
+       "end_year": 2000
+      }
+     },
+     {
+      "name": "<the value found in step 1>",
+      "field_of_contribution": "botany",
+      "detailed_time_specification": {
+       "start_year": 1880,
+       "end_year": 1970
+      }
+     },
+     {
+      "name": "<the value found in step 1>",
+      "field_of_contribution": "<the value found in step 1>",
+      "event_type": "major_contribution",
+      "detailed_time_specification": {
+       "start_year": 1900,
+       "end_year": 2000
+      }
+     },
+     {
+      "name": "<the value found in step 1>",
+      "event_type": "major_contribution",
+      "year_range": [
+       1900,
+       2000
+      ]
+     }
+    ]
+   }
+  ],
+  "other_failed": {},
+  "from_run": "59752cc5f0c4482c8c60e062d7c1e45b",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 6
+ },
+ "What is the concatenation of the first letter of the first name and the last letter of the last name of the paternal grandfather of Meret Sefra in lowercase?": {
+  "steps": [
+   {
+    "tool": "historical_genealogy_lookup",
+    "args": {
+     "figure_name": "Meret Sefra",
+     "relationship_type": "father"
+    },
+    "failed": []
+   },
+   {
+    "tool": "historical_relationship_finder",
+    "args": {
+     "figure_name": "<the value found in step 1>",
+     "relationship_type": "father"
+    },
+    "failed": [
+     {
+      "figure_name": "Meret Sefra",
+      "relationship_type": "father",
+      "data_source": "historical_records",
+      "output_format": "text"
+     },
+     {
+      "figure_name": "Meret Sefra",
+      "relationship_type": "father"
+     },
+     {
+      "figure_name": "Meret Sefra",
+      "relationship_type": "grandparent",
+      "data_source": "historical_records",
+      "output_format": "text"
+     },
+     {
+      "figure_name": "Meret Sefra",
+      "relationship_type": "father",
+      "data_source": "genealogical_databases",
+      "output_format": "text"
+     },
+     {
+      "figure_name": "Meret Sefra",
+      "relationship_type": "father",
+      "output_format": "text"
+     }
+    ]
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 3,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "What is the result of multiplying 8 by the reverse of the year of birth of the author whose short stories are collected in Copper Narrows?": {
+  "steps": [
+   {
+    "tool": "literary_info_retriever",
+    "args": {
+     "title": "Copper Narrows",
+     "author_info": true,
+     "publication_year": false,
+     "genre": false,
+     "language": false,
+     "edition": false,
+     "literary_awards": false
+    },
+    "failed": []
+   },
+   {
+    "tool": "birth_year_lookup",
+    "args": {
+     "name": "<the value found in step 1>",
+     "exact_match": true,
+     "output_format": "year"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "How many consonants are there in the first name of the founder of the political party of Nalin Perera?": {
+  "steps": [
+   {
+    "tool": "political_affiliation_finder",
+    "args": {
+     "name": "Nalin Perera",
+     "fuzzy_search": true,
+     "output_format": "json"
+    },
+    "failed": []
+   },
+   {
+    "tool": "founder_identifier",
+    "args": {
+     "party_name": "<the value found in step 1>",
+     "include_multiple_founders": false,
+     "historical_context": false,
+     "founder_roles": false
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "How many letters are in the first and last names combined of the playwright whose play was adapted into the film featuring Lantern Overture?": {
+  "steps": [
+   {
+    "tool": "adaptation_finder",
+    "args": {
+     "musical_arrangement": "Lantern Overture",
+     "output_format": "detailed"
+    },
+    "failed": []
+   },
+   {
+    "tool": "author_lookup",
+    "args": {
+     "title": [
+      "<the value found in step 1>"
+     ],
+     "output_format": "detailed"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "What two-digit number is formed by the first and last digits of the founding year of the publisher of Tidal College Review?": {
+  "steps": [
+   {
+    "tool": "journal_metadata_retriever",
+    "args": {
+     "journal_name": "Tidal College Review",
+     "include_history": false,
+     "output_format": "json",
+     "metadata_type": [
+      "publisher"
+     ]
+    },
+    "failed": []
+   },
+   {
+    "tool": "organization_founding_date_retriever",
+    "args": {
+     "organization_name": "<the value found in step 1>",
+     "output_format": "year",
+     "organization_type": "educational"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "10a8650467364215b7849e38979c5dda",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "How many times does the letter \"n\" appear in the first name of the father of the director of Late Innings?": {
+  "steps": [
+   {
+    "tool": "film_director_lookup",
+    "args": {
+     "film_title": "Late Innings"
+    },
+    "failed": []
+   },
+   {
+    "tool": "family_relationship_lookup",
+    "args": {
+     "individual_name": "<the value found in step 1>",
+     "relationship_type": "father"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "What is the sum of the distinct prime factors of the release year of the sequel to Harriet Vale’s film featuring Beacon Nine?": {
+  "steps": [
+   {
+    "tool": "film_character_search",
+    "args": {
+     "producer_name": "Harriet Vale",
+     "character_name": "Beacon Nine"
+    },
+    "failed": []
+   },
+   {
+    "tool": "movie_sequel_finder",
+    "args": {
+     "movie_title": "<the value found in step 1>",
+     "sequel_number": "<the value found in step 1>",
+     "output_format": "year"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 7
+ },
+ "What is the combined length of the first name and last name of Aidan Carrow's paternal grandfather?": {
+  "steps": [
+   {
+    "tool": "genealogy_search",
+    "args": {
+     "name": "Aidan Carrow",
+     "spelling_variations": true,
+     "contextual_information": false,
+     "source_preference": [
+      "genealogical_databases",
+      "biographical_dictionaries"
+     ]
+    },
+    "failed": [
+     {
+      "name": "Dónal Carrow",
+      "spelling_variations": true
+     }
+    ]
+   },
+   {
+    "tool": "historical_genealogy_lookup",
+    "args": {
+     "figure_name": "<the value found in step 1>",
+     "database_sources": [
+      "<the value found in step 1>"
+     ],
+     "name_variations": true,
+     "output_format": "<the value found in step 1>",
+     "include_life_events": false,
+     "query_depth": 3
+    },
+    "failed": [
+     {
+      "figure_name": "Aidan Carrow",
+      "database_sources": [
+       "<the value found in step 1>",
+       "historical_texts",
+       "archival_documents"
+      ],
+      "name_variations": true,
+      "output_format": "json",
+      "include_life_events": false,
+      "query_depth": 3
+     }
+    ]
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "How many distinct letters occur more than once in the first name of the stepmother of Asha Menon?": {
+  "steps": [
+   {
+    "tool": "biographical_relationship_extractor",
+    "args": {
+     "person_name": "Asha Menon",
+     "relationship_type": "father",
+     "output_format": "json"
+    },
+    "failed": [
+     {
+      "person_name": "Asha Menon",
+      "relationship_type": "mother",
+      "output_format": "json"
+     },
+     {
+      "person_name": "Asha Menon",
+      "relationship_type": "mother",
+      "data_source": "wikipedia",
+      "output_format": "json"
+     },
+     {
+      "person_name": "Asha Menon",
+      "relationship_type": "mother",
+      "output_format": "text"
+     },
+     {
+      "person_name": "Asha Menon",
+      "relationship_type": "mother"
+     },
+     {
+      "person_name": "Asha Menon",
+      "relationship_type": "mother",
+      "output_format": "json",
+      "event_filter": "stepmother"
+     },
+     {
+      "person_name": "Asha Menon",
+      "relationship_type": "mother",
+      "data_source": "Wikipedia",
+      "output_format": "json"
+     }
+    ]
+   },
+   {
+    "tool": "relationship_finder",
+    "args": {
+     "individual_name": "<the value found in step 1>",
+     "relationship_type": "spouse",
+     "data_sources": [
+      "biographical_database"
+     ],
+     "output_format": "json",
+     "relationship_strength": true
+    },
+    "failed": [
+     {
+      "individual_name": "Asha Menon",
+      "relationship_type": "parent",
+      "data_sources": [
+       "public_biography_db"
+      ],
+      "output_format": "json"
+     },
+     {
+      "individual_name": "Asha Menon",
+      "relationship_type": "parent",
+      "data_sources": [
+       "biographical_db"
+      ],
+      "output_format": "json",
+      "relationship_strength": true
+     },
+     {
+      "individual_name": "Asha Menon",
+      "relationship_type": "parent",
+      "data_sources": [
+       "wikipedia",
+       "public_records",
+       "news_archive"
+      ],
+      "output_format": "json"
+     },
+     {
+      "individual_name": "Asha Menon",
+      "relationship_type": "parent",
+      "data_sources": [
+       "biographical database"
+      ],
+      "output_format": "json"
+     },
+     {
+      "individual_name": "Asha Menon",
+      "relationship_type": "parent",
+      "data_sources": [
+       "biographical_database",
+       "news_archive"
+      ],
+      "output_format": "json",
+      "relationship_strength": true
+     },
+     {
+      "individual_name": "Asha Menon",
+      "relationship_type": "parent",
+      "data_sources": [
+       "biographical-db"
+      ],
+      "output_format": "json",
+      "relationship_strength": true
+     }
+    ]
+   }
+  ],
+  "other_failed": {},
+  "from_run": "9543add8baa04eae83579ff8ba63834f",
+  "server_calls_then": 4,
+  "runs_seen": 9,
+  "runs_solved": 7
+ },
+ "What is the combined length of the first name and last name of the founder of the political party of Nalin Perera?": {
+  "steps": [
+   {
+    "tool": "political_affiliation_lookup",
+    "args": {
+     "names": [
+      "Nalin Perera"
+     ]
+    },
+    "failed": []
+   },
+   {
+    "tool": "founder_identifier",
+    "args": {
+     "organization_name": "<the value found in step 1>",
+     "organization_type": "political_party"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 7
+ },
+ "What is the concatenation of the last letter of the first name and the first letter of the last name of Eva Merrin's maternal grandmother in lowercase?": {
+  "steps": [
+   {
+    "tool": "family_relationship_finder",
+    "args": {
+     "individual_name": "Eva Merrin",
+     "relationship_type": "mother",
+     "data_sources": [
+      "default_db"
+     ],
+     "case_sensitive": false
+    },
+    "failed": [
+     {
+      "individual_name": "Eva Merrin",
+      "relationship_type": "grandparent",
+      "data_sources": [
+       "genealogy_db"
+      ]
+     },
+     {
+      "individual_name": "Ann March",
+      "relationship_type": "mother",
+      "data_sources": [
+       "genealogy_db"
+      ]
+     },
+     {
+      "individual_name": "Eva Merrin",
+      "relationship_type": "grandparent",
+      "data_sources": [
+       "family_archive"
+      ]
+     }
+    ]
+   },
+   {
+    "tool": "enhanced_family_relationship_finder",
+    "args": {
+     "person_name": "<the value found in step 1>",
+     "relationship_type": "mother",
+     "include_details": true
+    },
+    "failed": [
+     {
+      "person_name": "Eva Merrin",
+      "relationship_type": "mother",
+      "include_details": true
+     },
+     {
+      "person_name": "Eva Merrin",
+      "relationship_type": "mother",
+      "max_results": 1
+     },
+     {
+      "person_name": "Eva Merrin",
+      "relationship_type": "mother"
+     }
+    ]
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 3,
+  "runs_seen": 9,
+  "runs_solved": 5
+ },
+ "How many unique letters are there in the last name of the spouse of the director of Before the Monsoon?": {
+  "steps": [
+   {
+    "tool": "movie_director_finder",
+    "args": {
+     "movie_title": "Before the Monsoon",
+     "title_variation_handling": true
+    },
+    "failed": []
+   },
+   {
+    "tool": "biographical_relationship_finder",
+    "args": {
+     "person_name": "<the value found in step 1>",
+     "relationship_type": "spouse",
+     "max_results": 1
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "What is the reverse order of the letters in the last name of the spouse of the director of Beyond the Mill?": {
+  "steps": [
+   {
+    "tool": "film_info_retriever",
+    "args": {
+     "film_title": "Beyond the Mill",
+     "info_type": [
+      "director"
+     ],
+     "exact_match": true
+    },
+    "failed": []
+   },
+   {
+    "tool": "biographical_relationship_query",
+    "args": {
+     "individual_name": "<the value found in step 1>",
+     "relationship_type": "spouse"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "How many unique letters are there in the first name of the father of the director of Crane at Dusk?": {
+  "steps": [
+   {
+    "tool": "enhanced_movie_info_retriever",
+    "args": {
+     "movie_title": "Crane at Dusk",
+     "info_type": "director"
+    },
+    "failed": []
+   },
+   {
+    "tool": "biographical_relationship_finder",
+    "args": {
+     "individual_name": "<the value found in step 1>",
+     "relationship_type": "father"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "How many distinct letters are in the first name of the daughter of Iris West’s sole co-sponsor on trade resolution TR-17?": {
+  "steps": [
+   {
+    "tool": "legislative_sponsor_query",
+    "args": {
+     "primary_sponsor": "Iris West",
+     "resolution_id": [
+      "TR-17"
+     ]
+    },
+    "failed": []
+   },
+   {
+    "tool": "enhanced_family_relationship_query",
+    "args": {
+     "individual_name": "<the value found in step 1>",
+     "include_details": true
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "What is the concatenation of the last letter of the first name and the first letter of the last name of Dorian Keswick's paternal grandfather in lowercase?": {
+  "steps": [
+   {
+    "tool": "historical_genealogy_lookup",
+    "args": {
+     "figure_name": "Dorian Keswick",
+     "relationship_type": "father"
+    },
+    "failed": [
+     {
+      "figure_name": "Dorian Keswick",
+      "relationship_type": "grandparents"
+     }
+    ]
+   },
+   {
+    "tool": "historical_relationship_finder",
+    "args": {
+     "figure_name": "<the value found in step 1>",
+     "relationship_type": "father"
+    },
+    "failed": [
+     {
+      "figure_name": "Dorian Keswick",
+      "relationship_type": "father"
+     },
+     {
+      "figure_name": "Dorian Keswick",
+      "relationship_type": "sibling"
+     }
+    ]
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 3,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "What is the sum of the distinct prime factors of the draft year of Glenn Mercer’s brother? Glenn was a first-round pick by the Hartford Kestrels.": {
+  "steps": [
+   {
+    "tool": "sports_family_relationships",
+    "args": {
+     "player_name": "Glenn Mercer",
+     "team": "Hartford Kestrels",
+     "draft_round": 1,
+     "relationship_type": "brother"
+    },
+    "failed": []
+   },
+   {
+    "tool": "sports_draft_info_retriever",
+    "args": {
+     "player_name": "<the value found in step 1>"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "What are the lowercase initials of the founder of the company sponsoring the NCL game of the week?": {
+  "steps": [
+   {
+    "tool": "sponsorship_query",
+    "args": {
+     "event_name": [
+      "game of the week"
+     ],
+     "sport_type": "NCL"
+    },
+    "failed": [
+     {
+      "event_name": [
+       "NCL game of the week"
+      ],
+      "sport_type": "NCL"
+     },
+     {
+      "event_name": [
+       "NCL Game of the Week"
+      ],
+      "sport_type": "NCL",
+      "data_source": [
+       "official_website"
+      ]
+     },
+     {
+      "event_name": [
+       "NCL game of the week"
+      ],
+      "sport_type": "NCL",
+      "data_source": [
+       "sports_news_api",
+       "social_media"
+      ]
+     },
+     {
+      "event_name": [
+       "NCL game of the week"
+      ],
+      "sport_type": "NCL",
+      "data_source": [
+       "official_website",
+       "sports_news_api"
+      ]
+     },
+     {
+      "event_name": [
+       "NCL game of the week"
+      ]
+     },
+     {
+      "event_name": [
+       "Game of the Week"
+      ],
+      "sport_type": "NCL"
+     }
+    ]
+   },
+   {
+    "tool": "founder_lookup",
+    "args": {
+     "company_name": "<the value found in step 1>",
+     "output_format": "detailed"
+    },
+    "failed": [
+     {
+      "company_name": "NCL",
+      "output_format": "detailed"
+     },
+     {
+      "company_name": "NCL game of the week sponsor",
+      "output_format": "detailed"
+     },
+     {
+      "company_name": "NCL game of the week sponsor",
+      "output_format": "full_profile"
+     },
+     {
+      "company_name": "game of the week sponsor",
+      "output_format": "name_only"
+     },
+     {
+      "company_name": "Sky",
+      "output_format": "detailed"
+     },
+     {
+      "company_name": "NCL Group",
+      "output_format": "detailed"
+     }
+    ]
+   }
+  ],
+  "other_failed": {},
+  "from_run": "10a8650467364215b7849e38979c5dda",
+  "server_calls_then": 5,
+  "runs_seen": 9,
+  "runs_solved": 5
+ },
+ "What is the ASCII code of the last letter of the first name of the father of the director of Crane at Dusk in lowercase?": {
+  "steps": [
+   {
+    "tool": "movie_director_lookup",
+    "args": {
+     "movie_title": "Crane at Dusk"
+    },
+    "failed": []
+   },
+   {
+    "tool": "family_relationship_finder",
+    "args": {
+     "individual_name": "<the value found in step 1>",
+     "relationship_type": "father"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "How many times does the letter 'r' appear in the place where the author of Embers in the Port was educated?": {
+  "steps": [
+   {
+    "tool": "author_lookup",
+    "args": {
+     "title": "Embers in the Port"
+    },
+    "failed": []
+   },
+   {
+    "tool": "educational_background_finder",
+    "args": {
+     "person_name": "<the value found in step 1>",
+     "output_format": "detailed"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 8
+ },
+ "Which year immediately followed the year when the publisher of Morning Strait was founded?": {
+  "steps": [
+   {
+    "tool": "newspaper_publisher_lookup",
+    "args": {
+     "newspaper_name": "Morning Strait",
+     "output_format": "name_only"
+    },
+    "failed": []
+   },
+   {
+    "tool": "organization_founding_date_finder",
+    "args": {
+     "organization_name": "<the value found in step 1>",
+     "date_type": "founding",
+     "output_format": "year"
+    },
+    "failed": []
+   }
+  ],
+  "other_failed": {},
+  "from_run": "4c2f1796ce0e46a9b5202c9ce7c0319c",
+  "server_calls_then": 2,
+  "runs_seen": 9,
+  "runs_solved": 7
+ }
+}
