@@ -1,0 +1,45 @@
+# Settings for agent_c.py. Read at the start of every run and copied into logs/<run_id>/run.json,
+# so every test run records exactly which settings it used.
+
+# --- Version 1: improved ReAct loop ---
+max_model_calls: 25        # LLM calls per task (baseline: 10; v1/v2: 20, v3: 25 because local tool calls and the
+                           # final check also need model turns). Server tool calls are limited separately.
+recursion_limit: 200       # LangGraph steps per task. 50 (baseline) was too low for v2: tasks with 10 tool
+                           # calls crashed just before the answer (run d86a397b…, tasks 008, 009, 027, 097).
+tool_budget: 10            # server tool calls per task; shown to the model after every call
+parallel_tool_calls: false # false = only the first tool call of a model turn is run (cut in code)
+send_parallel_flag: false  # also send parallel_tool_calls=false to the API. OpenRouter does not list this
+                           # parameter for our model (checked 2026-12-16), so it is off to avoid request errors.
+
+# --- Version 2: plan + search rules + answer check ---
+prompt_version: 5          # 1 = v1 prompt (run a2251426…, 94/100), 2 = v2/v3 prompt, 4 = v2 prompt + v4 rules,
+                           # 5 = v4 + people rule (one person -> use it), names without titles, answer at once
+plan_first: true           # v2 prompt only: write numbered steps before the first tool call
+answer_check: true         # empty / error-text final reply -> send the model back once
+
+# --- Version 3: local tools + search rule + final check ---
+local_tools: true          # local_tools.py: Python tools for text/number steps with one clear meaning (free)
+search_rule: true          # prompt: short free-text queries, then 1-2 other short forms
+final_check: false         # v3: true (check the chain once). v4: off, replaced by grounding_check (the v3 check
+                           # changed only 4 answers but made 26 extra server calls)
+reasoning_effort: medium   # v6 run: medium (v5b used null = provider default). v5d run 59752cc5…: high = 98/100, 250 calls. null = provider default (v5c test run dd433943…: high = +1 task on 87, +6% calls, 2x cost); or minimal / low / medium / high (OpenRouter: reasoning_effort)
+
+# --- Version 4: router + switch note + grounding check ---
+router: true               # router.py: plain server text/number calls are computed locally (no server call)
+switch_hint: true          # "not found"/"unknown" from a lookup tool -> note naming the other lookup tool(s)
+grounding_check: true      # final answer must appear in a tool result, else send the model back once
+
+# --- Version 5: fewer server calls ---
+next_hop_hint: true        # after a found fact: note to start the next lookup with the OTHER lookup tool
+                           # (logs, all runs: other tool 94% = 382/406, same tool 21% = 24/116)
+clean_names: true          # lookups: drop titles the question does not use ("Sir X") and a lowercase leading
+                           # article ("the zoo"); logs: 0/11 and 0/22 of such calls worked
+repeat_guard: true         # same lookup (same content arguments) again in one task: the earlier result is shown
+                           # again for free once; a second repeat goes to the server
+query_hint: true           # failed free-text search -> note: query = the key term alone + the same term in the
+                           # structured field (logs: 3/3 worked; queries with extra words 4/46). From task 079.
+
+# --- Version 6: self-improving agent (experience memory) ---
+experience_memory: true    # experience.py: per question, which lookup calls (tool + args) worked in earlier runs and
+                           # which returned not found / errors. Facts from earlier results are masked; every call is
+                           # still made in this run. Built offline from logs/: python experience.py build
